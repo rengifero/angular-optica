@@ -1,0 +1,9 @@
+<p>otra vez demos!</p>
+
+@for (item of products; track item.producto_id; let i = $index) {
+  <img [src]="'data:image/jpeg;base64,' + item.imagen_producto" alt="Imagen cargada desde GraphQL" />
+  <div>{{ item.marca }}</div>
+  {{ i }}
+
+  <div>{{ item.producto_id }}</div>
+}

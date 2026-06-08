@@ -1,14 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { NavigationEnd, Router } from '@angular/router';
 import { environment } from '@env/environment';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter } from 'rxjs/operators';
 import { NavMode, ShellService } from '@app/shell/services/shell.service';
 import { webSidebarMenuItems } from '@core/constants';
 import { CredentialsService } from '@auth';
 import { NavMenuItem } from '@core/interfaces';
 
-@UntilDestroy({ checkProperties: true })
 @Component({
   selector: 'app-sidebar',
   templateUrl: './sidebar.component.html',
@@ -34,13 +33,13 @@ export class SidebarComponent implements OnInit {
     this.shellService.activeNavTab(this.sidebarItems, this.sidebarExtendedItem);
 
     this._router.events
-      .pipe(untilDestroyed(this))
+      .pipe(takeUntilDestroyed())
       .pipe(filter((event) => event instanceof NavigationEnd))
       .subscribe(() => {
         this.shellService.activeNavTab(this.sidebarItems, this.sidebarExtendedItem);
       });
 
-    this.shellService.navMode$.pipe(untilDestroyed(this)).subscribe((mode) => {
+    this.shellService.navMode$.pipe(takeUntilDestroyed()).subscribe((mode) => {
       /**
        * Change the second condition to mode === NavMode.Locked to make navbar by default collapsed
        */
@@ -49,7 +48,7 @@ export class SidebarComponent implements OnInit {
   }
 
   toggleSidebar(isEnterEvent: boolean): void {
-    this.shellService.navMode$.pipe(untilDestroyed(this)).subscribe((mode) => {
+    this.shellService.navMode$.pipe(takeUntilDestroyed()).subscribe((mode) => {
       if (isEnterEvent) {
         this.navExpanded = true;
       } else if (!isEnterEvent && mode === NavMode.Free) {

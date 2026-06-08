@@ -2,14 +2,14 @@ import { Injectable } from '@angular/core';
 import { ActivatedRouteSnapshot, Router, RouterStateSnapshot } from '@angular/router';
 
 import { Logger } from '@app/@core/services';
-import { UntilDestroy } from '@ngneat/until-destroy';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CredentialsService } from '@app/auth';
 
 const log = new Logger('AuthenticationGuard');
 
 /* The `AlreadyLoggedCheckGuard` class is a guard in TypeScript that checks if a user is already
 authenticated and redirects them to the dashboard if they are. */
-@UntilDestroy()
+
 @Injectable({
   providedIn: 'root',
 })

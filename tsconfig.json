@@ -24,6 +24,8 @@
     "baseUrl": "./",
     "target": "ES2022",
     "module": "ES2022",
+    "useUnknownInCatchVariables": false,
+    "types": ["node"],
     "lib": ["ES2022", "dom"],
     "paths": {
       "@app/*": ["src/app/*"],

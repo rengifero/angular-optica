@@ -1,23 +1,24 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, OnDestroy, OnInit } from '@angular/core';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { I18nService, LanguageSelectorComponent } from '@app/i18n';
 import { Title } from '@angular/platform-browser';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { environment } from '@env/environment';
 import { filter, merge } from 'rxjs';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { HotToastService } from '@ngxpert/hot-toast';
 import { AppUpdateService, Logger } from '@core/services';
 import { SocketIoService } from '@core/socket-io';
 
-@UntilDestroy()
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet, TranslateModule],
-  template: '<router-outlet></router-outlet>',
+  template: ` <router-outlet></router-outlet> `,
   styleUrl: './app.component.scss',
 })
 export class AppComponent implements OnInit, OnDestroy {
-  title = 'angular-boilerplate';
+  title = 'angular-boilerplate'; // 1. Inject DestroyRef here (injection context is valid)
+  private destroyRef = inject(DestroyRef);
 
   constructor(
     private readonly _router: Router,
@@ -40,7 +41,7 @@ export class AppComponent implements OnInit, OnDestroy {
     const onNavigationEnd = this._router.events.pipe(filter((event) => event instanceof NavigationEnd));
 
     merge(this._translateService.onLangChange, onNavigationEnd)
-      .pipe(untilDestroyed(this))
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((event) => {
         const titles = this.getTitle(this._router.routerState, this._router.routerState.root);
 

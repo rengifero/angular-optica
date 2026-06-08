@@ -1,9 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { ShellService } from '@app/shell/services/shell.service';
-import { UntilDestroy } from '@ngneat/until-destroy';
+
 import { Router } from '@angular/router';
 
-@UntilDestroy()
 @Component({
   selector: 'app-shell',
   templateUrl: './shell.component.html',

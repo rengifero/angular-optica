@@ -8,6 +8,35 @@ import { NavMenuItem } from '@core/interfaces';
  */
 export const webSidebarMenuItems: NavMenuItem[] = [
   {
+    href: '/find',
+    title: 'CRUD',
+    active: true,
+    icon: 'fa-home',
+    subItems: [
+      {
+        href: '/alta',
+        title: 'Altas',
+        active: false,
+      },
+      {
+        href: '/products',
+        title: 'Buscar',
+        active: false,
+      },
+      {
+        href: '/product-attributes',
+        title: 'Actualizar',
+        active: false,
+      },
+    ],
+  },
+  {
+    href: '/list',
+    title: 'Listar Productos',
+    active: true,
+    icon: 'fa-home',
+  },
+  {
     href: '/dashboard',
     title: 'Dashboard',
     active: true,

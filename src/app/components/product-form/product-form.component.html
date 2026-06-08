@@ -1,0 +1,128 @@
+<form class="my-group" [formGroup]="productForm" (ngSubmit)="onSubmit()" class="p-3 border rounded col-md-8">
+  <div class="mb-3">
+    <label for="marca" class="form-label">marca prodcuto</label>
+    <input id="marca" formControlName="marca" class="form-control" />
+    @if (productForm.get('marca')?.invalid && productForm.get('marca')?.touched) {
+      <div class="text-danger">marca is required.</div>
+    }
+  </div>
+
+  <div class="mb-3">
+    <select class="form-select-lg mb-2" aria-label="Large select example" formControlName="genero">
+      <option value="">seleccione género</option>
+      <option value="hombre">hombre</option>
+      <option value="mujer">mujer</option>
+      <option value="unisex">unisex</option>
+    </select>
+    @if (productForm.get('genero')?.invalid && productForm.get('genero')?.touched) {
+      <div class="text-danger">genero is required.</div>
+    }
+  </div>
+
+  <div class="mb-2">
+    <label for="item" class="form-label">código de producto</label>
+    <input id="item" onlyNumber formControlName="item" class="form-control" />
+    @if (productForm.get('item')?.invalid && productForm.get('item')?.touched) {
+      <div class="text-danger">only number is required.</div>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label for="colorArmazon" class="form-label">color de armazon</label>
+    <input id="colorArmazon" formControlName="colorArmazon" class="form-control" />
+    @if (productForm.get('colorArmazon')?.invalid && productForm.get('colorArmazon')?.touched) {
+      <div class="text-danger">color Armazon is required.</div>
+    }
+  </div>
+
+  <div class="mb-3">
+    <select class="form-select-lg mb-2" aria-label="Large select example" formControlName="formaArmazon" id="formaArmazon">
+      <option value="">seleccione armazón</option>
+      <option value="armazón completo">armazón completo</option>
+      <option value="semi armazón">semi armazón</option>
+      <option value="sin armazón">sin armazón</option>
+      <option value="sobreponer">sobreponer</option>
+    </select>
+    @if (productForm.get('formaArmazon')?.invalid && productForm.get('formaArmazon')?.touched) {
+      <div class="text-danger">forma Armazon is required.</div>
+    }
+  </div>
+  <div class="mb-3">
+    <select class="form-select-lg mb-2" aria-label="Large select example" formControlName="materialArmazon" id="materialArmazon">
+      <option value="">seleccione material</option>
+      <option value="metal">metal</option>
+      <option value="acetato">acetato</option>
+      <option value="otro">otro</option>
+    </select>
+    @if (productForm.get('materialArmazon')?.invalid && productForm.get('materialArmazon')?.touched) {
+      <div class="text-danger">mateial de Armazon is required.</div>
+    }
+  </div>
+
+  <div class="mb-3">
+    <select class="form-select-lg mb-2" aria-label="Large select example" formControlName="estiloArmazon" id="estiloArmazon">
+      <option value="">seleccione estilo</option>
+      <option value="ovalado">ovalado</option>
+      <option value="rectangular">rectangular</option>
+      <option value="cuadrado">cuadrado</option>
+      <option value="redondo">redondo</option>
+      <option value="ojo de gato">ojo de gato</option>
+      <option value="piloto">piloto</option>
+    </select>
+
+    @if (productForm.get('estiloArmazon')?.invalid && productForm.get('estiloArmazon')?.touched) {
+      <div class="text-danger">estilo Armazon is required.</div>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label for="descripcion" class="form-label">descripción</label>
+    <input id="descripcion" formControlName="descripcion" class="form-control" />
+    @if (productForm.get('descripcion')?.invalid && productForm.get('descripcion')?.touched) {
+      <div class="text-danger">descripcion is required.</div>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label for="precioFactura" class="form-label">precio factura</label>
+    <input id="precioFactura" type="number" formControlName="precioFactura" class="form-control" />
+    @if (productForm.get('precioFactura')?.invalid && productForm.get('precioFactura')?.touched) {
+      <div class="text-danger">Price must be greater than or equal to 0.</div>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label for="precio_vp" class="form-label">Precio Público</label>
+    <input id="precio_vp" type="number" formControlName="precio_vp" class="form-control" />
+    @if (productForm.get('precio_vp')?.invalid && productForm.get('precio_vp')?.touched) {
+      <div class="text-danger">Price must be greater than or equal to 0.</div>
+    }
+  </div>
+
+  <div class="mb-3">
+    <select class="form-select-lg mb-2" aria-label="Large select example" formControlName="inventario" id="inventario">
+      <option value="">cantidad</option>
+      @for (j of i(count); track i(count); let idx = $index) {
+        <option value="{{ idx + 1 }}">{{ idx + 1 }}</option>
+      }
+    </select>
+    @if (productForm.get('inventario')?.invalid && productForm.get('inventario')?.touched) {
+      <div class="text-danger">cantidad is required.</div>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label for="imagen_producto" class="form-label">Imagen</label>
+    <input id="imagen_producto" type="file" (change)="onFileChange($event)" class="form-control" />
+    @if (productForm.get('imagen_producto')?.invalid && productForm.get('imagen_producto')?.touched) {
+      <div class="text-danger">Image is required.</div>
+    }
+  </div>
+
+  <button type="submit" class="btn btn-primary" [disabled]="productForm.invalid">Submit</button>
+</form>
+@if (imagePreview) {
+  <div>
+    <img [src]="imagePreview" alt="Preview" style="max-width: 200px; max-height: 200px" />
+  </div>
+}

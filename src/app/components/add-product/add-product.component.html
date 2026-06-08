@@ -1,0 +1,110 @@
+<div class="row">
+  <div class="col-md-6">
+    <h1 class="mat-headline-5">Agregar Nuevo Producto</h1>
+
+    <form [formGroup]="newForm" (ngSubmit)="saveProduct()" class="product-form">
+      <mat-form-field appearance="outline">
+        <mat-label>Marca</mat-label>
+
+        <input matInput formControlName="marca" onclick="this.value=''" name="marca" required />
+      </mat-form-field>
+
+      <!--  @if (productForm.get('precio_vp')?.invalid && productForm.get('precio_vp')?.touched) {
+        <div class="text-danger">Price must be greater than or equal to 0.</div>
+      }
+ -->
+
+      <!-- @if (product.marca) {
+    <button matSuffix mat-icon-button aria-label="Clear" (click)="value=''">
+    
+    </button>
+  } -->
+
+      <mat-form-field appearance="outline">
+        <mat-label>descripcion_producto</mat-label>
+
+        <textarea matInput formControlName="descripcion_producto" name="descripcion_producto" required></textarea>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>colorArmazon</mat-label>
+        <input matInput formControlName="colorArmazon" name="colorArmazon" required />
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>FormaArmazon</mat-label>
+        <select matNativeControl matInput formControlName="formaArmazon" name="formaArmazon" aria-label="Large select example">
+          <option value="Ovalado">Ovalado</option>
+          <option value="rectangular">rectangular</option>
+          <option value="cuadrado">cuadrado</option>
+          <option value="redondo">redondo</option>
+          <option value="ojosDdeGato">ojos de gato</option>
+          <option value="piloto">piloto</option>
+        </select>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>EstiloArmazon</mat-label>
+        <select matNativeControl matInput formControlName="estiloArmazon" name="estiloArmazon" aria-label="Large select example">
+          <option value="completo">armazón completo</option>
+          <option value="Semi">semi armazón</option>
+          <option value="SinArmazon">sin armazón</option>
+          <option value="sobreponer">sobreponer</option>
+        </select>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>MaterialArmazon</mat-label>
+        <select matNativeControl matInput formControlName="materialArmazon" name="materialArmazon" aria-label="Large select example">
+          <option value="metal">metal</option>
+          <option value="acetato">acetato</option>
+          <option value="otro">otro</option>
+        </select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>precio_factura</mat-label>
+        <input matInput type="number" formControlName="precioFactura" name="precioFactura" aria-label="Large select example" required />
+      </mat-form-field>
+
+      <!-- precio PVP -->
+      <mat-form-field appearance="outline">
+        <mat-label>PVP</mat-label>
+        <input matInput type="number" formControlName="PVP" name="PVP" aria-label="Large select example" required />
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Cantidad</mat-label>
+        <select matNativeControl matInput formControlName="inventario" name="inventario" aria-label="Large select example">
+          @for (j of i(count); track i(count); let idx = $index) {
+            <option value="{{ idx + 1 }}">{{ idx + 1 }}</option>
+          }
+        </select>
+      </mat-form-field>
+      <mat-label>imagen</mat-label>
+
+      <input id="imagen_producto" type="file" (change)="onFileChange($event)" formControlName="imagen_producto" name="imagen_producto" />
+      @if (newForm.get('imagen_producto')?.invalid && newForm.get('imagen_producto')?.touched) {
+        <div class="text-danger">Image is required.</div>
+      }
+
+      <!-- carga imagen -->
+
+      <!-- <button mat-raised-button  type="button" mat-raised-button (click)="fileInput.click()">Choose File</button>
+<input hidden (change)="onFileSelected()" #fileInput type="file" id="file">
+
+<button mat-raised-button  type="button" (change)="onFileChange($event)"  name="imagen" >Choose File</button>
+<input hidden (change)="onFileChange($event)" #fileInput type="file" id="file">
+ -->
+
+      @if (imagePreview) {
+        <div class="contenedor-imagen">
+          <img [src]="imagePreview" alt="Preview" style="max-width: 200px; max-height: 200px; justify-content: flex-end; align-items: flex-end" />
+        </div>
+      }
+
+      <button color="warn" [disabled]="!newForm.valid" type="submit">Guardar</button>
+      <!--  [formControl]="foodCtrl" -->
+    </form>
+  </div>
+</div>

@@ -1,19 +1,19 @@
-import { ApplicationRef, Component, Inject, Injectable, Optional } from '@angular/core';
+import { ApplicationRef, Component, DestroyRef, inject, Inject, Injectable, Optional } from '@angular/core';
 import { SwUpdate } from '@angular/service-worker';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { HotToastRef, HotToastService } from '@ngneat/hot-toast';
+
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { concat, interval } from 'rxjs';
 import { first, startWith } from 'rxjs/operators';
-
+import { HotToastRef, HotToastService } from '@ngxpert/hot-toast';
 /* The `AppUpdateService` is responsible for checking for app updates using a
 service worker and displaying update alerts to the user. */
-@UntilDestroy()
+
 @Injectable({
   providedIn: 'root',
 })
 export class AppUpdateService {
   private _isUpdateToastShown = false;
-
+  private destroyRef = inject(DestroyRef);
   constructor(
     private readonly _swUpdate: SwUpdate,
     private readonly _toastService: HotToastService,
@@ -29,7 +29,7 @@ export class AppUpdateService {
       const everySixHours$ = interval(1000 * 60 * 60 * 6).pipe(startWith(0));
       const everySixHoursOnceAppIsStable$ = concat(appIsStable$, everySixHours$);
 
-      everySixHoursOnceAppIsStable$.pipe(untilDestroyed(this)).subscribe(async () => {
+      everySixHoursOnceAppIsStable$.pipe(takeUntilDestroyed()).subscribe(async () => {
         try {
           console.log('%c Checking for app updates...', 'color: yellow; font-weight: bold;');
           this._isUpdateToastShown = false;
@@ -44,7 +44,7 @@ export class AppUpdateService {
   }
 
   subscribeForUpdates(): void {
-    this._swUpdate?.versionUpdates?.pipe(untilDestroyed(this)).subscribe((evt) => {
+    this._swUpdate?.versionUpdates?.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((evt) => {
       // console.log('%c New version available', 'color: green; font-weight: bold;');
       // event.type === 'VERSION_READY' && this.showAppUpdateAlert();
       switch (evt.type) {
@@ -81,7 +81,7 @@ export class AppUpdateService {
 }
 
 // App Update Notification Component
-@UntilDestroy({ checkProperties: true })
+//@UntilDestroy({ checkProperties: true })
 @Component({
   selector: 'app-update-component',
   template: `

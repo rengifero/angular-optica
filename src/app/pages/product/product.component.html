@@ -1,0 +1,70 @@
+<section class="py-10 px-4">
+  <!-- Section Header -->
+  <p class="mb-1 text-[#9B7E5C] text-center font-bold">Top Products</p>
+  <h1 class="text-center text-2xl sm:text-3xl md:text-[30px] font-bold text-[#090F41] py-3 my-6">Top Picks For You!</h1>
+
+  <!-- Search and Pagination -->
+  <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-6">
+    <input
+      [(ngModel)]="test"
+      type="search"
+      class="w-full sm:w-1/2 px-4 py-3 text-sm text-[#090F41] border border-gray-300 rounded-full focus:ring-gray-600 focus:border-gray-400 placeholder:text-[#9B7E5C]"
+      placeholder="Search by name..."
+    />
+    <pagination-controls (pageChange)="p = $event" class="text-[#090F41]"></pagination-controls>
+  </div>
+
+  <!-- Product Grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+    @for (item of Products | search: test | paginate: { itemsPerPage: 8, currentPage: p }; track item.producto_id) {
+      <div class="bg-white border border-gray-200 rounded-lg shadow-sm dark:bg-gray-800 dark:border-gray-700 hover:shadow-md transition">
+        <a class="block relative overflow-hidden group">
+          <img
+            [routerLink]="['/details', item.producto_id]"
+            [src]="'data:image/jpeg;base64,' + item.imagen_producto"
+            alt="product image"
+            class="w-full h-[250px] cursor-pointer object-contain rounded-t-lg transform group-hover:scale-105 transition-transform duration-300"
+            style="width: 200px; height: 200px; background-size: cover"
+          />
+        </a>
+
+        <div class="p-4">
+          <!-- Product Title -->
+          <h5 class="text-sm font-bold text-[#090F41] dark:text-white mb-2">
+            {{ item.marca.split(' ', 2).join(' ') }}
+          </h5>
+
+          <!-- Price & Add to Cart -->
+          <div class="flex items-center justify-between">
+            <span (click)="addCart(item.producto_id)" class="text-2xl text-[#8B5E35] hover:text-[#6b4b2a] cursor-pointer">
+              <i class="fa-solid fa-cart-plus"></i>
+            </span>
+
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-bold px-3 py-1 rounded dark:bg-yellow-900 dark:text-yellow-300">
+              {{ item.descripcion_producto }}
+            </span>
+
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-bold px-3 py-1 rounded dark:bg-yellow-900 dark:text-yellow-300">
+              {{ item.estatus }}
+            </span>
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-bold px-3 py-1 rounded dark:bg-yellow-900 dark:text-yellow-300">
+              {{ item.categoria }}
+            </span>
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-bold px-3 py-1 rounded dark:bg-yellow-900 dark:text-yellow-300">
+              {{ item.colorArmazon }}
+            </span>
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-bold px-3 py-1 rounded dark:bg-yellow-900 dark:text-yellow-300">
+              {{ item.materialArmazon }}
+            </span>
+            <!--   <span class="bg-yellow-100 text-yellow-800 text-xs font-bold px-3 py-1 rounded dark:bg-yellow-900 dark:text-yellow-300">
+              ${{ item.precio }}
+            </span> -->
+            <span class="bg-yellow-100 text-yellow-800 text-xs font-bold px-3 py-1 rounded dark:bg-yellow-900 dark:text-yellow-300">
+              {{ item.genero }}
+            </span>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>
